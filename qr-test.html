@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #1a1a1a;
+      color: white;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .qr-container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    canvas {
+      display: block;
+    }
+    .info {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      max-width: 500px;
+    }
+    .success {
+      color: #4ade80;
+      font-weight: bold;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+  <h1>QR Code Generator Test</h1>
+  
+  <div class="qr-container">
+    <canvas id="qrCanvas"></canvas>
+  </div>
+  
+  <div class="info">
+    <p class="success">✓ QR Code Library Loaded Successfully!</p>
+    <p>This QR code points to: <strong>https://example.com/test</strong></p>
+    <p>Try scanning it with your phone's camera to verify it works.</p>
+    <hr style="margin: 20px 0; border-color: #3a3a3a;">
+    <p><strong>For the full dashboard:</strong></p>
+    <ol>
+      <li>Configure Firebase (see docs/FIREBASE_SETUP.md)</li>
+      <li>Update js/firebase-config.js with your credentials</li>
+      <li>Open dashboard.html again</li>
+      <li>QR codes will generate automatically with room codes</li>
+    </ol>
+  </div>
+
+  <script>
+    // Generate QR code on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('qrCanvas');
+      
+      QRCode.toCanvas(canvas, 'https://example.com/test', {
+        width: 200,
+        margin: 2,
+        color: {
+          dark: '#000000',
+          light: '#ffffff'
+        }
+      }, (error) => {
+        if (error) {
+          console.error('QR Code generation error:', error);
+          document.querySelector('.info').innerHTML = 
+            '<p style="color: #ef4444;">✗ QR Code generation failed: ' + error.message + '</p>';
+        } else {
+          console.log('QR Code generated successfully!');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

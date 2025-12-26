@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBA Life - Control Panel</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <div class="control-panel">
+    <!-- Main Header -->
+    <header class="panel-header">
+      <div class="header-decoration">
+        <span class="corner-bracket">╔</span>
+        <span class="header-line">═══════════════════════════════════════</span>
+        <span class="corner-bracket">╗</span>
+      </div>
+      <h1 class="panel-title">
+        <span class="title-icon">▓</span>
+        GBA LIFE CONTROL PANEL
+        <span class="title-icon">▓</span>
+      </h1>
+      <div class="header-decoration">
+        <span class="corner-bracket">╚</span>
+        <span class="header-line">═══════════════════════════════════════</span>
+        <span class="corner-bracket">╝</span>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="panel-content">
+      
+      <!-- New Game Button - Prominent -->
+      <div class="control-section">
+        <button id="newGameBtn" class="arcade-button">
+          <span class="button-glow">▶</span>
+          START NEW GAME
+          <span class="button-glow">◀</span>
+        </button>
+      </div>
+
+      <!-- Room Code Display -->
+      <div class="panel-display room-code-panel">
+        <div class="display-header">
+          <span class="display-icon">●</span>
+          ACTIVE ROOM CODE
+          <span class="display-icon">●</span>
+        </div>
+        <div class="display-content">
+          <div class="code-arrows">▼ ▼ ▼ ▼</div>
+          <div class="room-code-display" id="dashboardRoomCode">----</div>
+          <div class="code-arrows">▲ ▲ ▲ ▲</div>
+        </div>
+        <div class="status-line">
+          <span class="status-indicator"></span>
+          <span id="statusText">SYSTEM READY</span>
+        </div>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="panel-grid">
+        
+        <!-- Left Column: About & Instructions -->
+        <div class="panel-column">
+          
+          <!-- About Panel -->
+          <div class="panel-display info-panel">
+            <div class="display-header">
+              <span class="display-icon">■</span>
+              SYSTEM OVERVIEW
+              <span class="display-icon">■</span>
+            </div>
+            <div class="display-content info-text">
+              <p>
+                THE YEAR 2047. An AI optimization 
+                system judges citizen productivity 
+                each morning.
+              </p>
+              <p>
+                Two players compete. The winner 
+                maintains autonomy. The loser 
+                surrenders control to algorithms.
+              </p>
+              <p class="warning-text">
+                ⚠ THE SYSTEM IS ALWAYS WATCHING ⚠
+              </p>
+            </div>
+          </div>
+
+          <!-- Instructions Panel -->
+          <div class="panel-display info-panel">
+            <div class="display-header">
+              <span class="display-icon">►</span>
+              PLAYER INITIALIZATION
+              <span class="display-icon">◄</span>
+            </div>
+            <div class="display-content info-text">
+              <div class="instruction-step">
+                <span class="step-number">01</span>
+                <span class="step-text">Scan printed QR code with phone</span>
+              </div>
+              <div class="instruction-step">
+                <span class="step-number">02</span>
+                <span class="step-text">Enter room code shown above</span>
+              </div>
+              <div class="instruction-step">
+                <span class="step-number">03</span>
+                <span class="step-text">Read intro sequence on device</span>
+              </div>
+              <div class="instruction-step">
+                <span class="step-number">04</span>
+                <span class="step-text">Game begins automatically</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Scores -->
+        <div class="panel-column">
+          
+          <!-- Score Display Panel -->
+          <div class="panel-display score-panel">
+            <div class="display-header">
+              <span class="display-icon">◆</span>
+              PRODUCTIVITY METRICS
+              <span class="display-icon">◆</span>
+            </div>
+            <div class="display-content">
+              
+              <!-- Player 1 Score -->
+              <div class="player-score-row">
+                <div class="player-label">
+                  <span class="player-bracket">[</span>
+                  PLAYER 1
+                  <span class="player-bracket">]</span>
+                </div>
+                <div class="score-display">
+                  <div class="score-bar-container">
+                    <div class="score-bar" id="player1ScoreBar" style="width: 0%"></div>
+                  </div>
+                  <div class="score-value" id="player1Score">0</div>
+                  <div class="score-label">pts</div>
+                </div>
+              </div>
+
+              <!-- Player 2 Score -->
+              <div class="player-score-row">
+                <div class="player-label">
+                  <span class="player-bracket">[</span>
+                  PLAYER 2
+                  <span class="player-bracket">]</span>
+                </div>
+                <div class="score-display">
+                  <div class="score-bar-container">
+                    <div class="score-bar" id="player2ScoreBar" style="width: 0%"></div>
+                  </div>
+                  <div class="score-value" id="player2Score">0</div>
+                  <div class="score-label">pts</div>
+                </div>
+              </div>
+
+              <!-- Game Status -->
+              <div class="game-status-row">
+                <span class="status-label">GAME STATUS:</span>
+                <span class="status-value" id="gamePhaseStatus">WAITING</span>
+              </div>
+
+              <div class="game-status-row">
+                <span class="status-label">ROUND:</span>
+                <span class="status-value" id="currentRoundStatus">-/6</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- System Status Panel -->
+          <div class="panel-display status-panel">
+            <div class="display-header">
+              <span class="display-icon">▣</span>
+              SYSTEM STATUS
+              <span class="display-icon">▣</span>
+            </div>
+            <div class="display-content">
+              <div class="status-grid">
+                <div class="status-item">
+                  <span class="led-indicator active"></span>
+                  <span class="status-text">FIREBASE ONLINE</span>
+                </div>
+                <div class="status-item">
+                  <span class="led-indicator" id="playersIndicator"></span>
+                  <span class="status-text" id="playersStatus">0/2 PLAYERS</span>
+                </div>
+                <div class="status-item">
+                  <span class="led-indicator" id="gameIndicator"></span>
+                  <span class="status-text">GAME READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="panel-footer">
+      <div class="footer-decoration">
+        <span class="footer-line">─────────────────────────────────────────────</span>
+      </div>
+      <p class="footer-text">
+        <span class="footer-icon">◈</span>
+        GBA LIFE - DIGITAL DEPENDENCY INSTALLATION
+        <span class="footer-icon">◈</span>
+      </p>
+      <p class="version">SYSTEM v2.0.47</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

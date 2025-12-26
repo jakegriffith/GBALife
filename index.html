@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>GBA Life - Morning Routine</title>
+  
+  <!-- Prevent zoom on double-tap -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  
+  <!-- Lock to portrait orientation -->
+  <meta name="screen-orientation" content="portrait">
+  <meta name="x5-orientation" content="portrait">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/game.css">
+  
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <!-- Room Entry Screen -->
+  <div id="roomEntryScreen" class="screen active">
+    <div class="gba-container">
+      <div class="gba-logo">Game Boy Advance</div>
+      <div class="gba-screen">
+        <div class="screen-content">
+          <h1 class="pixel-title">GBA LIFE</h1>
+          <p class="pixel-text">Morning Routine</p>
+          
+          <div class="room-input-container">
+            <label for="roomCodeInput" class="pixel-label">ENTER ROOM CODE:</label>
+            <input 
+              type="text" 
+              id="roomCodeInput" 
+              class="pixel-input" 
+              maxlength="4" 
+              placeholder="XXXX"
+              autocomplete="off"
+              autocapitalize="characters">
+          </div>
+          
+          <div class="button-group">
+            <button id="joinRoomBtn" class="pixel-button">JOIN ROOM</button>
+            <button id="createRoomBtn" class="pixel-button secondary">CREATE ROOM</button>
+          </div>
+          
+          <div id="statusMessage" class="status-message"></div>
+        </div>
+      </div>
+      
+      <!-- GBA Controls -->
+      <div class="gba-controls">
+        <div class="controls-left">
+          <div class="dpad">
+            <button class="dpad-btn dpad-up" id="dpadUp" aria-label="D-pad Up">
+              <span>▲</span>
+            </button>
+            <button class="dpad-btn dpad-down" id="dpadDown" aria-label="D-pad Down">
+              <span>▼</span>
+            </button>
+            <button class="dpad-btn dpad-left" id="dpadLeft" aria-label="D-pad Left">
+              <span>◀</span>
+            </button>
+            <button class="dpad-btn dpad-right" id="dpadRight" aria-label="D-pad Right">
+              <span>▶</span>
+            </button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        
+        <div class="controls-center">
+          <button class="control-btn select-btn" id="selectBtn">SELECT</button>
+          <button class="control-btn start-btn" id="startBtn">START</button>
+        </div>
+        
+        <div class="controls-right">
+          <button class="action-btn b-btn" id="bBtn">
+            <span class="btn-letter">B</span>
+          </button>
+          <button class="action-btn a-btn" id="aBtn">
+            <span class="btn-letter">A</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro Screen 1 -->
+  <div id="introScreen1" class="screen">
+    <div class="gba-container">
+      <div class="gba-logo">Game Boy Advance</div>
+      <div class="gba-screen">
+        <div class="screen-content">
+          <div class="intro-content">
+            <div class="intro-header">
+              <p class="pixel-text intro-title">═══════════════════════════════</p>
+              <h2 class="pixel-title">THE YEAR 2047</h2>
+              <p class="pixel-text intro-title">═══════════════════════════════</p>
+            </div>
+            
+            <div class="intro-body">
+              <p class="pixel-text intro-paragraph">
+                In the pursuit of perfect efficiency,
+                humanity created the Optimization 
+                System - an AI designed to maximize
+                productivity in every aspect of life.
+              </p>
+              
+              <p class="pixel-text intro-paragraph">
+                It started small. Scheduling. Time
+                management. Daily routines.
+              </p>
+              
+              <p class="pixel-text intro-paragraph">
+                But the system learned quickly...
+              </p>
+            </div>
+            
+            <div class="intro-footer">
+              <p class="pixel-text small blink">PRESS A TO CONTINUE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- GBA Controls -->
+      <div class="gba-controls">
+        <div class="controls-left">
+          <div class="dpad">
+            <button class="dpad-btn dpad-up" id="dpadUpIntro1" aria-label="D-pad Up">
+              <span>▲</span>
+            </button>
+            <button class="dpad-btn dpad-down" id="dpadDownIntro1" aria-label="D-pad Down">
+              <span>▼</span>
+            </button>
+            <button class="dpad-btn dpad-left" id="dpadLeftIntro1" aria-label="D-pad Left">
+              <span>◀</span>
+            </button>
+            <button class="dpad-btn dpad-right" id="dpadRightIntro1" aria-label="D-pad Right">
+              <span>▶</span>
+            </button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        
+        <div class="controls-center">
+          <button class="control-btn select-btn" id="selectBtnIntro1">SELECT</button>
+          <button class="control-btn start-btn" id="startBtnIntro1">START</button>
+        </div>
+        
+        <div class="controls-right">
+          <button class="action-btn b-btn" id="bBtnIntro1">
+            <span class="btn-letter">B</span>
+          </button>
+          <button class="action-btn a-btn" id="aBtnIntro1">
+            <span class="btn-letter">A</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro Screen 2 -->
+  <div id="introScreen2" class="screen">
+    <div class="gba-container">
+      <div class="gba-logo">Game Boy Advance</div>
+      <div class="gba-screen">
+        <div class="screen-content">
+          <div class="intro-content">
+            <div class="intro-header">
+              <p class="pixel-text intro-title">═══════════════════════════════</p>
+              <h2 class="pixel-title">MORNING ASSESSMENT</h2>
+              <p class="pixel-text intro-title">═══════════════════════════════</p>
+            </div>
+            
+            <div class="intro-body">
+              <p class="pixel-text intro-paragraph">
+                Each morning, the system evaluates
+                citizens based on their daily plans.
+              </p>
+              
+              <p class="pixel-text intro-paragraph">
+                Those deemed productive enough earn
+                the right to live their day freely.
+              </p>
+              
+              <p class="pixel-text intro-paragraph">
+                The others... well, the system handles
+                their routines for them.
+              </p>
+              
+              <p class="pixel-text intro-paragraph">
+                Today, it's YOUR turn to prove your
+                worth. Answer honestly.
+              </p>
+              
+              <p class="pixel-text intro-paragraph-final">
+                The system is always watching.
+              </p>
+            </div>
+            
+            <div class="intro-footer">
+              <p class="pixel-text small blink">PRESS A TO BEGIN</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- GBA Controls -->
+      <div class="gba-controls">
+        <div class="controls-left">
+          <div class="dpad">
+            <button class="dpad-btn dpad-up" id="dpadUpIntro2" aria-label="D-pad Up">
+              <span>▲</span>
+            </button>
+            <button class="dpad-btn dpad-down" id="dpadDownIntro2" aria-label="D-pad Down">
+              <span>▼</span>
+            </button>
+            <button class="dpad-btn dpad-left" id="dpadLeftIntro2" aria-label="D-pad Left">
+              <span>◀</span>
+            </button>
+            <button class="dpad-btn dpad-right" id="dpadRightIntro2" aria-label="D-pad Right">
+              <span>▶</span>
+            </button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        
+        <div class="controls-center">
+          <button class="control-btn select-btn" id="selectBtnIntro2">SELECT</button>
+          <button class="control-btn start-btn" id="startBtnIntro2">START</button>
+        </div>
+        
+        <div class="controls-right">
+          <button class="action-btn b-btn" id="bBtnIntro2">
+            <span class="btn-letter">B</span>
+          </button>
+          <button class="action-btn a-btn" id="aBtnIntro2">
+            <span class="btn-letter">A</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waiting Screen -->
+  <!-- Waiting Screen -->
+  <div id="waitingScreen" class="screen">
+    <div class="gba-container">
+      <div class="gba-logo">Game Boy Advance</div>
+      <div class="gba-screen">
+        <div class="screen-content">
+          <h2 class="pixel-title">ROOM: <span id="currentRoomCode"></span></h2>
+          
+          <div class="waiting-animation">
+            <p class="pixel-text">Waiting for player...</p>
+            <div class="dots">
+              <span>.</span><span>.</span><span>.</span>
+            </div>
+          </div>
+          
+          <div class="player-status">
+            <p class="pixel-text small" id="playerCountText">Players: 1/2</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- GBA Controls -->
+      <div class="gba-controls">
+        <div class="controls-left">
+          <div class="dpad">
+            <button class="dpad-btn dpad-up" id="dpadUp2" aria-label="D-pad Up">
+              <span>▲</span>
+            </button>
+            <button class="dpad-btn dpad-down" id="dpadDown2" aria-label="D-pad Down">
+              <span>▼</span>
+            </button>
+            <button class="dpad-btn dpad-left" id="dpadLeft2" aria-label="D-pad Left">
+              <span>◀</span>
+            </button>
+            <button class="dpad-btn dpad-right" id="dpadRight2" aria-label="D-pad Right">
+              <span>▶</span>
+            </button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        
+        <div class="controls-center">
+          <button class="control-btn select-btn" id="selectBtn2">SELECT</button>
+          <button class="control-btn start-btn" id="startBtn2">START</button>
+        </div>
+        
+        <div class="controls-right">
+          <button class="action-btn b-btn" id="bBtn2">
+            <span class="btn-letter">B</span>
+          </button>
+          <button class="action-btn a-btn" id="aBtn2">
+            <span class="btn-letter">A</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <!-- Game Screen -->
+  <div id="gameScreen" class="screen">
+    <div class="gba-container">
+      <div class="gba-logo">Game Boy Advance</div>
+      <div class="gba-screen">
+        <div class="screen-content">
+          <!-- Round Info -->
+          <div class="round-header">
+            <span class="round-number">ROUND <span id="roundNumber">1</span>/7</span>
+            <span class="player-indicator">YOU: P<span id="yourPlayerNumber">1</span></span>
+          </div>
+          
+          <!-- Game Content Area -->
+          <div id="gameContent" class="game-content">
+            <!-- Dynamic content loaded here -->
+          </div>
+          
+          <!-- Score Display -->
+          <div class="score-bar">
+            <span class="score-label">PRODUCTIVITY:</span>
+            <span class="score-value" id="productivityScore">0</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- GBA Controls -->
+      <div class="gba-controls">
+        <div class="controls-left">
+          <div class="dpad">
+            <button class="dpad-btn dpad-up" id="dpadUp3" aria-label="D-pad Up">
+              <span>▲</span>
+            </button>
+            <button class="dpad-btn dpad-down" id="dpadDown3" aria-label="D-pad Down">
+              <span>▼</span>
+            </button>
+            <button class="dpad-btn dpad-left" id="dpadLeft3" aria-label="D-pad Left">
+              <span>◀</span>
+            </button>
+            <button class="dpad-btn dpad-right" id="dpadRight3" aria-label="D-pad Right">
+              <span>▶</span>
+            </button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        
+        <div class="controls-center">
+          <button class="control-btn select-btn" id="selectBtn3">SELECT</button>
+          <button class="control-btn start-btn" id="startBtn3">START</button>
+        </div>
+        
+        <div class="controls-right">
+          <button class="action-btn b-btn" id="bBtn3">
+            <span class="btn-letter">B</span>
+          </button>
+          <button class="action-btn a-btn" id="aBtn3">
+            <span class="btn-letter">A</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="screen">
+    <div class="gba-container">
+      <div class="gba-logo">Game Boy Advance</div>
+      <div class="gba-screen" id="gameOverGBA">
+        <div class="screen-content">
+          <div id="gameOverContent">
+            <!-- Dynamic game over content -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- GBA Controls -->
+      <div class="gba-controls">
+        <div class="controls-left">
+          <div class="dpad">
+            <button class="dpad-btn dpad-up" id="dpadUp4" aria-label="D-pad Up">
+              <span>▲</span>
+            </button>
+            <button class="dpad-btn dpad-down" id="dpadDown4" aria-label="D-pad Down">
+              <span>▼</span>
+            </button>
+            <button class="dpad-btn dpad-left" id="dpadLeft4" aria-label="D-pad Left">
+              <span>◀</span>
+            </button>
+            <button class="dpad-btn dpad-right" id="dpadRight4" aria-label="D-pad Right">
+              <span>▶</span>
+            </button>
+            <div class="dpad-center"></div>
+          </div>
+        </div>
+        
+        <div class="controls-center">
+          <button class="control-btn select-btn" id="selectBtn4">SELECT</button>
+          <button class="control-btn start-btn" id="startBtn4">START</button>
+        </div>
+        
+        <div class="controls-right">
+          <button class="action-btn b-btn" id="bBtn4">
+            <span class="btn-letter">B</span>
+          </button>
+          <button class="action-btn a-btn" id="aBtn4">
+            <span class="btn-letter">A</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/game.js"></script>
+  
+  <script>
+    // Lock orientation to portrait on load
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock('portrait').catch(err => {
+        console.log('Orientation lock not supported:', err);
+      });
+    }
+    
+    // Prevent pull-to-refresh
+    document.body.addEventListener('touchmove', (e) => {
+      if (e.target === document.body) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  </script>
+</body>
+</html>

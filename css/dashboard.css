@@ -1,0 +1,623 @@
+/* Retro Arcade Control Panel Dashboard */
+
+:root {
+  --panel-bg: #0a0e27;
+  --panel-dark: #060a1a;
+  --panel-border: #00ffff;
+  --panel-glow: #00ffff;
+  --text-primary: #00ffff;
+  --text-secondary: #00ff88;
+  --text-warning: #ff0066;
+  --text-white: #e0f4ff;
+  --display-bg: #0d1529;
+  --display-border: #1a3a5c;
+  --score-bar: #00ff88;
+  --button-bg: #ff0066;
+  --button-glow: #ff3388;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1042 100%);
+  color: var(--text-white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Main Control Panel Container */
+.control-panel {
+  width: 100%;
+  max-width: 1400px;
+  background: var(--panel-bg);
+  border: 4px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 
+    0 0 40px rgba(0, 255, 255, 0.5),
+    inset 0 0 60px rgba(0, 255, 255, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.9);
+  position: relative;
+  animation: panelGlow 3s ease-in-out infinite;
+}
+
+@keyframes panelGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 40px rgba(0, 255, 255, 0.5),
+      inset 0 0 60px rgba(0, 255, 255, 0.1),
+      0 20px 60px rgba(0, 0, 0, 0.9);
+  }
+  50% { 
+    box-shadow: 
+      0 0 60px rgba(0, 255, 255, 0.7),
+      inset 0 0 80px rgba(0, 255, 255, 0.15),
+      0 20px 60px rgba(0, 0, 0, 0.9);
+  }
+}
+
+/* Scanline Effect */
+.control-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 255, 0.03) 0px,
+    rgba(0, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  border-radius: 16px;
+  animation: scanlines 8s linear infinite;
+}
+
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(10px); }
+}
+
+/* Header */
+.panel-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header-decoration {
+  color: var(--text-primary);
+  font-size: 10px;
+  letter-spacing: 0px;
+  margin: 5px 0;
+  text-shadow: 0 0 10px var(--panel-glow);
+}
+
+.corner-bracket {
+  font-size: 16px;
+  color: var(--text-primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.header-line {
+  margin: 0 10px;
+}
+
+.panel-title {
+  font-size: 24px;
+  color: var(--text-primary);
+  text-shadow: 
+    0 0 20px var(--panel-glow),
+    0 0 40px var(--panel-glow),
+    2px 2px 0 rgba(0, 0, 0, 0.5);
+  margin: 15px 0;
+  letter-spacing: 2px;
+  animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { 
+    text-shadow: 
+      0 0 20px var(--panel-glow),
+      0 0 40px var(--panel-glow),
+      2px 2px 0 rgba(0, 0, 0, 0.5);
+  }
+  50% { 
+    text-shadow: 
+      0 0 30px var(--panel-glow),
+      0 0 60px var(--panel-glow),
+      2px 2px 0 rgba(0, 0, 0, 0.5);
+  }
+}
+
+.title-icon {
+  color: var(--text-secondary);
+  margin: 0 15px;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* Main Content */
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Control Section - New Game Button */
+.control-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.arcade-button {
+  background: linear-gradient(145deg, var(--button-bg) 0%, #cc0044 100%);
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  padding: 20px 50px;
+  border: 4px solid var(--button-glow);
+  border-radius: 12px;
+  cursor: pointer;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  box-shadow: 
+    0 0 30px rgba(255, 0, 102, 0.6),
+    inset 0 0 20px rgba(255, 255, 255, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+  animation: buttonPulse 2s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes buttonPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 30px rgba(255, 0, 102, 0.6),
+      inset 0 0 20px rgba(255, 255, 255, 0.2),
+      0 8px 20px rgba(0, 0, 0, 0.5);
+  }
+  50% { 
+    box-shadow: 
+      0 0 50px rgba(255, 0, 102, 0.9),
+      inset 0 0 30px rgba(255, 255, 255, 0.3),
+      0 8px 20px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.arcade-button:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 
+    0 0 60px rgba(255, 0, 102, 1),
+    inset 0 0 30px rgba(255, 255, 255, 0.4),
+    0 12px 25px rgba(0, 0, 0, 0.6);
+}
+
+.arcade-button:active {
+  transform: scale(0.98);
+  box-shadow: 
+    0 0 40px rgba(255, 0, 102, 0.8),
+    inset 0 4px 20px rgba(0, 0, 0, 0.5),
+    0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.button-glow {
+  color: white;
+  margin: 0 15px;
+  animation: arrowBlink 1s ease-in-out infinite;
+}
+
+@keyframes arrowBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+/* Panel Display - General Styling */
+.panel-display {
+  background: var(--display-bg);
+  border: 3px solid var(--display-border);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 
+    inset 0 0 30px rgba(0, 255, 255, 0.05),
+    0 4px 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-display::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.display-header {
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 12px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--display-border);
+  text-shadow: 0 0 10px var(--panel-glow);
+  letter-spacing: 1px;
+}
+
+.display-icon {
+  margin: 0 10px;
+  color: var(--text-secondary);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 74% { opacity: 0.3; }
+  75%, 100% { opacity: 1; }
+}
+
+.display-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Room Code Panel */
+.room-code-panel {
+  border-color: var(--panel-border);
+  box-shadow: 
+    0 0 30px rgba(0, 255, 255, 0.4),
+    inset 0 0 30px rgba(0, 255, 255, 0.05),
+    0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.code-arrows {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 10px 0;
+  letter-spacing: 20px;
+  text-shadow: 0 0 10px var(--text-secondary);
+}
+
+.room-code-display {
+  text-align: center;
+  font-size: 48px;
+  color: var(--text-primary);
+  letter-spacing: 20px;
+  padding: 20px;
+  background: var(--panel-dark);
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  text-shadow: 
+    0 0 20px var(--panel-glow),
+    0 0 40px var(--panel-glow);
+  margin: 10px 0;
+  box-shadow: 
+    inset 0 0 20px rgba(0, 255, 255, 0.2),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.status-line {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  margin-right: 10px;
+  box-shadow: 0 0 15px var(--text-secondary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+/* Panel Grid - Two Columns */
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.panel-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Info Panel */
+.info-panel {
+  border-color: var(--text-secondary);
+}
+
+.info-text {
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--text-white);
+}
+
+.info-text p {
+  margin-bottom: 15px;
+}
+
+.warning-text {
+  color: var(--text-warning);
+  text-align: center;
+  margin-top: 20px;
+  animation: warningBlink 1.5s ease-in-out infinite;
+  text-shadow: 0 0 10px var(--text-warning);
+}
+
+@keyframes warningBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.4; }
+}
+
+/* Instructions */
+.instruction-step {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.step-number {
+  background: var(--text-secondary);
+  color: var(--panel-dark);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.step-text {
+  flex: 1;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Score Panel */
+.score-panel {
+  border-color: var(--text-primary);
+  min-height: 300px;
+}
+
+.player-score-row {
+  margin-bottom: 25px;
+}
+
+.player-label {
+  color: var(--text-primary);
+  font-size: 11px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px var(--panel-glow);
+}
+
+.player-bracket {
+  color: var(--text-secondary);
+  margin: 0 5px;
+}
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.score-bar-container {
+  flex: 1;
+  height: 20px;
+  background: var(--panel-dark);
+  border: 2px solid var(--display-border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.score-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--score-bar) 0%, #00cc66 100%);
+  box-shadow: 0 0 15px var(--score-bar);
+  transition: width 0.5s ease;
+  position: relative;
+  animation: scoreGlow 2s ease-in-out infinite;
+}
+
+@keyframes scoreGlow {
+  0%, 100% { 
+    box-shadow: 0 0 15px var(--score-bar);
+  }
+  50% { 
+    box-shadow: 0 0 25px var(--score-bar), 0 0 35px var(--score-bar);
+  }
+}
+
+.score-value {
+  font-size: 20px;
+  color: var(--text-primary);
+  min-width: 60px;
+  text-align: right;
+  text-shadow: 0 0 10px var(--panel-glow);
+}
+
+.score-label {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.game-status-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  margin-top: 20px;
+  background: var(--panel-dark);
+  border: 2px solid var(--display-border);
+  border-radius: 6px;
+}
+
+.status-label {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.status-value {
+  font-size: 9px;
+  color: var(--text-primary);
+  text-shadow: 0 0 10px var(--panel-glow);
+}
+
+/* System Status Panel */
+.status-panel {
+  border-color: var(--display-border);
+}
+
+.status-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 9px;
+  padding: 10px;
+  background: var(--panel-dark);
+  border-radius: 6px;
+}
+
+.led-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #333;
+  border: 2px solid #555;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.led-indicator.active {
+  background: var(--text-secondary);
+  border-color: var(--text-secondary);
+  box-shadow: 
+    0 0 15px var(--text-secondary),
+    inset 0 0 5px rgba(255, 255, 255, 0.5);
+  animation: ledPulse 2s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 0 15px var(--text-secondary),
+      inset 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  50% { 
+    box-shadow: 
+      0 0 25px var(--text-secondary),
+      inset 0 0 8px rgba(255, 255, 255, 0.8);
+  }
+}
+
+.status-text {
+  color: var(--text-white);
+}
+
+/* Footer */
+.panel-footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.footer-decoration {
+  color: var(--text-primary);
+  font-size: 8px;
+  margin: 10px 0;
+  text-shadow: 0 0 8px var(--panel-glow);
+}
+
+.footer-text {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin: 10px 0;
+  text-shadow: 0 0 8px var(--text-secondary);
+}
+
+.footer-icon {
+  margin: 0 10px;
+  color: var(--text-primary);
+}
+
+.version {
+  font-size: 8px;
+  color: var(--display-border);
+  margin-top: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .panel-title {
+    font-size: 20px;
+  }
+  
+  .room-code-display {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .control-panel {
+    padding: 20px;
+  }
+  
+  .panel-title {
+    font-size: 16px;
+  }
+  
+  .arcade-button {
+    font-size: 14px;
+    padding: 15px 30px;
+  }
+  
+  .room-code-display {
+    font-size: 28px;
+    letter-spacing: 10px;
+  }
+  
+  .info-text, .step-text {
+    font-size: 8px;
+  }
+}
